@@ -3,9 +3,9 @@ import "./profile.css";
 import { useState } from "react";
 
 const initialProfile = {
-    fullName: "EddieBrock",
+    fullName: "Barry Allen",
     email: "user@example.com",
-    username: "EddieVBrock999",
+    username: "BAllen777",
     bio: "Hi! Welcome to my profile.",
 };
 
