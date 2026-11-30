@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useMatch } from "react-router-dom";
+import { Link, useMatch, useNavigate } from "react-router-dom";
 import raceCar from "../../assets/timeit-race-car.png";
 import "./Login.css";
 
@@ -59,21 +59,34 @@ export default function Login() {
 function AccountForm({ isRegistering }) {
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
+  const navigate = useNavigate();
 
-  function handleSubmit(event) {
+    function handleSubmit(event) {
     event.preventDefault();
-    if (isRegistering) {
-  const { password, confirmPassword } = event.currentTarget.elements;
 
-  if (password.value !== confirmPassword.value) {
-    setMessage("Your passwords don’t match. Please confirm your password again.");
-    confirmPassword.focus();
-    return;
-  }
-}
-    setMessage(isRegistering
-      ? "Demo complete. Registration fields passed validation."
-      : "Demo complete. Both fields passed validation.");
+    const { email, password, confirmPassword } = event.currentTarget.elements;
+
+    if (isRegistering) {
+      if (password.value !== confirmPassword.value) {
+        setMessage("Your passwords don’t match. Please confirm your password again.");
+        confirmPassword.focus();
+        return;
+      }
+
+      setMessage("Demo complete. Registration fields passed validation.");
+      return;
+    }
+
+    const emailMatches = email.value.trim().toLowerCase() === "demo@gmail.com";
+    const passwordMatches = password.value === "123";
+
+    if (!emailMatches || !passwordMatches) {
+      setMessage("Incorrect email or password.");
+      return;
+    }
+
+    sessionStorage.setItem("timeit.demoSignedIn", "true");
+    navigate("/dashboard", { replace: true });
   }
 
   return (

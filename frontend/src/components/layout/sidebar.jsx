@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom';
 
 const navigationItems = [
-  { label: 'Dashboard', icon: '▦', path: '/'},
+  { label: "Dashboard", icon: "▦", path: "/dashboard" },
   { label: 'Tasks', icon: '✓', path: '/tasks' },
   { label: 'Calendar', icon: '▣', path: '/calendar' },
   { label: 'Time Tracking', icon: '◷', path: '/time-tracking' },
@@ -22,7 +22,7 @@ export default function Sidebar() {
           <NavLink
             key={item.label}
             to={item.path}
-            end={item.path === "/"}
+            end={item.path === "/dashboard"}
             className={({ isActive }) =>
               `sidebar-link ${isActive ? "active" : ""}`
             }
