@@ -84,7 +84,7 @@ function Calendar({ onNavigate }) {
   
           <div className="upcoming-events">
             <h2>Upcoming Events</h2>
-            <p>No upcoming events scheduled.</p>
+            <p>There are no upcoming events scheduled.</p>
           </div>
         </div>
       </main>
