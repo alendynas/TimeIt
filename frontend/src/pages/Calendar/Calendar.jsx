@@ -5,6 +5,26 @@ import Sidebar from '../../components/layout/Sidebar';
 
 function Calendar({ onNavigate }) {
   const [currentDate, setCurrentDate] = useState(new Date(2026, 10, 1));
+  const upcomingEvents = [
+    {
+      id: 1,
+      title: "CSCE Assignment Due",
+      date: "2026-12-03",
+      time: "11:59 PM",
+    },
+    {
+      id: 2,
+      title: "TimeIT Team Meeting",
+      date: "2026-12-05",
+      time: "2:00 PM",
+    },
+    {
+      id: 3,
+      title: "Project Check-in",
+      date: "2026-12-08",
+      time: "10:00 AM",
+    },
+  ];
 
   const month = currentDate.getMonth();
   const year = currentDate.getFullYear();
@@ -83,9 +103,36 @@ function Calendar({ onNavigate }) {
           </div>
   
           <div className="upcoming-events">
-            <h2>Upcoming Events</h2>
-            <p>No upcoming events scheduled.</p>
+  <h2>Upcoming Events</h2>
+
+  {upcomingEvents.length === 0 ? (
+    <p>No upcoming events scheduled.</p>
+  ) : (
+    <div className="event-list">
+      {upcomingEvents.map((event) => {
+        const eventDate = new Date(event.date + "T12:00:00");
+
+        return (
+          <div className="event-item" key={event.id}>
+            <div className="event-date">
+              <span>
+                {eventDate.toLocaleString("default", {
+                  month: "short",
+                })}
+              </span>
+              <strong>{eventDate.getDate()}</strong>
+            </div>
+
+            <div className="event-details">
+              <h3>{event.title}</h3>
+              <p>{event.time}</p>
+            </div>
           </div>
+        );
+      })}
+    </div>
+  )}
+</div> 
         </div>
       </main>
     </div>
