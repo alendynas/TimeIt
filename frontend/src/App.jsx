@@ -29,10 +29,7 @@ export default function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/tasks" element={<MyTasks />} />
         <Route path="/profile" element={<Profile />} />
-        <Route
-          path="/calendar"
-          element={<PageMessage title="Calendar" message="This page is in development." />}
-        />
+        <Route path="/calendar" element={Calendar />} />
         <Route
           path="/time-tracking"
           element={<PageMessage title="Time Tracking" message="This page is in development." />}
