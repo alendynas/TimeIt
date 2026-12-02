@@ -174,3 +174,141 @@
     font-size: 13px;
     color: #788198;
 }
+
+/* Upcoming Events Header */
+.upcoming-events-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.upcoming-events-header h2 {
+    margin: 0;
+}
+
+.add-event-button {
+    background: #6865f5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.add-event-button:hover {
+    background: #514de0;
+}
+
+/* Popup Background */
+.event-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Popup Box */
+.event-modal {
+    background: white;
+    width: 90%;
+    max-width: 420px;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.event-modal h2 {
+    margin: 0 0 8px;
+    color: #202943;
+}
+
+.event-modal > p {
+    color: #788198;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Form Inputs */
+.event-modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.event-modal label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #202943;
+}
+
+.event-modal input {
+    padding: 11px;
+    border: 1px solid #dfe2eb;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 10px;
+    font-family: inherit;
+}
+
+.event-modal input:focus {
+    outline: none;
+    border-color: #6865f5;
+}
+
+/* Form Buttons */
+.event-form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.event-form-buttons button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.event-form-buttons button[type="button"] {
+    background: #f0f1f5;
+    color: #202943;
+}
+
+.event-form-buttons button[type="submit"] {
+    background: #6865f5;
+    color: white;
+}
+
+.event-form-buttons button[type="submit"]:hover {
+    background: #514de0;
+}
+
+.delete-event-button {
+    margin-left: auto;
+    background: #fff0f0;
+    color: #dc3545;
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.delete-event-button:hover {
+    background: #dc3545;
+    color: white;
+}
