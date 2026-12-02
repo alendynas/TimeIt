@@ -3,6 +3,7 @@ import Login from "./pages/Login/Login.jsx";
 import Dashboard from "./pages/Dashboard/dashboard.jsx";
 import MyTasks from "./pages/Tasks/MyTasks.jsx";
 import Profile from "./pages/Profile/profile.jsx";
+import Calendar from "./pages/Calendar/Calendar.jsx";
 
 function RequireDemoLogin() {
   const signedIn = sessionStorage.getItem("timeit.demoSignedIn") === "true";
@@ -29,7 +30,7 @@ export default function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/tasks" element={<MyTasks />} />
         <Route path="/profile" element={<Profile />} />
-        <Route path="/calendar" element={Calendar />} />
+        <Route path="/calendar" element={<Calendar />} />
         <Route
           path="/time-tracking"
           element={<PageMessage title="Time Tracking" message="This page is in development." />}

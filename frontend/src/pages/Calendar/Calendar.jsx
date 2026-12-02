@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./Calendar.css";
-import Sidebar from '../../components/layout/Sidebar';
+import Sidebar from "../../components/layout/sidebar.jsx";
 
 
 function Calendar({ onNavigate }) {

@@ -1,4 +1,4 @@
-import Sidebar from "../../components/layout/Sidebar";
+import Sidebar from "../../components/layout/sidebar.jsx";
 import "./profile.css";
 import { useState } from "react";
 
