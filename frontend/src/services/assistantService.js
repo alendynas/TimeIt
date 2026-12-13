@@ -23,7 +23,7 @@ export async function sendAssistantMessage(message, conversationId) {
     );
 }
 
-/* This is to retrive previous conversation message in conversation history. It will return the previous messages in the conversation. */
+/* This is to retrieve previous conversation message in conversation history. It will return the previous messages in the conversation. */
 export async function getAssistantConversations() {
     return api.get("/assistant/conversations", {
         headers: getAuthHeaders(),
