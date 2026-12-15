@@ -1,6 +1,8 @@
-import Sidebar from "../../components/layout/sidebar.jsx";
+import Sidebar from "../../components/layout/Sidebar";
 import "./profile.css";
 import { useState } from "react";
+import { useAuth } from "../../context/AuthContext.jsx";
+import { useNavigate } from "react-router-dom";
 
 const initialProfile = {
     fullName: "Barry Allen",
@@ -10,6 +12,18 @@ const initialProfile = {
 };
 
 export default function Profile() {
+    const { logout } = useAuth();
+    const navigate = useNavigate();
+
+    async function handleLogout() {
+        try {
+            await logout();
+            navigate("/login", { replace: true });
+        } catch (error) {
+            setMessage("Error logging out. Please try again.");
+        }
+    }
+
     const [profile, setProfile] = useState(initialProfile);
     const [isEditing, setIsEditing] = useState(false);
     const [formData, setFormData] = useState(initialProfile);
@@ -51,6 +65,14 @@ export default function Profile() {
                         <h1>Profile</h1>
                         <p>Manage profile information.</p>
                     </div>
+
+                    <button
+                        type="button"
+                        className="profile-edit-button"
+                        onClick={handleLogout}
+                    >
+                        Logout
+                    </button>
                 </header>
 
                 <section className="profile-section">
