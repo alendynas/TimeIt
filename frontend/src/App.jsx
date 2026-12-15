@@ -1,45 +1,27 @@
-import { Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
-import Login from "./pages/Login/Login.jsx";
-import Dashboard from "./pages/Dashboard/dashboard.jsx";
-import MyTasks from "./pages/Tasks/MyTasks.jsx";
-import Profile from "./pages/Profile/profile.jsx";
-import Calendar from "./pages/Calendar/Calendar.jsx";
+import Dashboard from './pages/Dashboard/dashboard';
+import { Routes, Route } from 'react-router-dom';
+import Calendar from './pages/Calendar/Calendar';
+import MyTasks from './pages/Tasks/MyTasks';
+import Profile from './pages/Profile/profile';
+import Login from './pages/Login/Login';
 
-function RequireDemoLogin() {
-  const signedIn = sessionStorage.getItem("timeit.demoSignedIn") === "true";
-  return signedIn ? <Outlet /> : <Navigate to="/" replace />;
-}
+import ProtectedRoute from './routes/ProtectedRoute';
 
-function PageMessage({ title, message }) {
-  return (
-    <main>
-      <h1>{title}</h1>
-      <p>{message}</p>
-      <Link to="/dashboard">Back to dashboard</Link>
-    </main>
-  );
-}
-
-export default function App() {
+function App() {
   return (
     <Routes>
-      <Route path="/" element={<Login />} />
+
+      <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Login />} />
 
-      <Route element={<RequireDemoLogin />}>
-        <Route path="/dashboard" element={<Dashboard />} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/calendar" element={<Calendar />} />
         <Route path="/tasks" element={<MyTasks />} />
         <Route path="/profile" element={<Profile />} />
-        <Route path="/calendar" element={<Calendar />} />
-        <Route
-          path="/time-tracking"
-          element={<PageMessage title="Time Tracking" message="This page is in development." />}
-        />
-        <Route
-          path="*"
-          element={<PageMessage title="Page unavailable" message="This address has no page yet." />}
-        />
       </Route>
     </Routes>
   );
 }
+
+export default App;
