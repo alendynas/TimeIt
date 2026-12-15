@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useMatch, useNavigate } from "react-router-dom";
 import raceCar from "../../assets/timeit-race-car.png";
 import "./Login.css";
+import { useAuth } from "../../context/AuthContext.jsx";
 
 export default function Login() {
   const isRegistering = Boolean(useMatch("/register"));
@@ -46,7 +47,7 @@ export default function Login() {
 
           <p className="login-account-prompt">
             {isRegistering ? "Already have an account?" : "Don’t have an account?"}{" "}
-            <Link to={isRegistering ? "/" : "/register"}>
+            <Link to={isRegistering ? "/login" : "/register"}>
               {isRegistering ? "Sign in" : "Register"}
             </Link>
           </p>
@@ -57,6 +58,7 @@ export default function Login() {
 }
 
 function AccountForm({ isRegistering }) {
+  const { loginDemo } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
@@ -85,13 +87,45 @@ function AccountForm({ isRegistering }) {
       return;
     }
 
-    sessionStorage.setItem("timeit.demoSignedIn", "true");
-    navigate("/dashboard", { replace: true });
+    loginDemo({
+      email: email.value.trim().toLowerCase(),
+    });
+
+    navigate("/", { replace: true });
   }
 
   return (
     <>
       <form className="login-form" onSubmit={handleSubmit} onChange={() => setMessage("")}>
+        {isRegistering && (
+            <div className="login-field">
+                <label htmlFor="register-fullname">Full Name</label>
+                <input
+                id="register-fullname"
+                name="fullName"
+                type="text"
+                autoComplete="name"
+                placeholder="Enter full name"
+                required
+            />
+        </div>
+        )}
+
+        {isRegistering && (
+            <div className="login-field">
+                <label htmlFor="register-username">Username</label>
+            <input
+            id="register-username"
+            name="username"
+            type="text"
+            autoComplete="username"
+            placeholder="Choose a username"
+            minLength={3}
+            required
+         />
+        </div>
+        )}
+
         <div className="login-field">
           <label htmlFor="login-email">Email address</label>
           <input
@@ -103,7 +137,6 @@ function AccountForm({ isRegistering }) {
             required
           />
         </div>
-
         <div className="login-field">
           <label htmlFor="login-password">Password</label>
           <div className="login-password">
